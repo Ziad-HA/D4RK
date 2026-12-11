@@ -174,10 +174,10 @@ export default function Home() {
     <div ref={rootRef} className="overflow-x-clip">
       {/* Hero */}
       <section className="page pt-3 sm:pt-5">
-        <div ref={heroRef} className="relative isolate flex aspect-square flex-col justify-between sm:aspect-auto sm:min-h-[78vh] overflow-hidden bg-pure-black p-4 sm:p-8">
+        <div ref={heroRef} className="relative isolate hero-frame flex flex-col justify-end gap-6 overflow-hidden bg-pure-black p-4 sm:p-8">
           <video
             ref={videoRef}
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_35%]"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_20%]"
             src={siteImages.heroVideo}
             poster={siteImages.hero}
             autoPlay
@@ -189,13 +189,13 @@ export default function Home() {
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 -z-10 bg-gradient-to-b from-pure-black/40 via-transparent to-pure-black/50"
+            className="absolute inset-0 -z-10 bg-gradient-to-b from-pure-black/20 via-transparent to-pure-black/90"
             aria-hidden="true"
           />
           <h1
             ref={wordRef}
             data-text={brand.name}
-            className="wordmark mt-[0.35em] text-center text-[14vw] uppercase leading-none text-pure-white sm:text-[12vw] lg:text-[11vw]"
+            className="wordmark text-center text-[22vw] uppercase leading-none text-pure-white sm:text-[min(12vw,22svh)]"
           >
             {brand.name}
           </h1>

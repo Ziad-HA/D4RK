@@ -154,3 +154,11 @@ a {
 }
 .wordmark::before { transform: translateZ(-60px) translateY(-0.2em); opacity: 0.55; }
 .wordmark::after { transform: translateZ(-130px) translateY(-0.4em); opacity: 0.25; }
+
+/* Hero fills the first screen; wordmark and button sit low so faces stay visible */
+.hero-frame { height: calc(100svh - 150px); min-height: 440px; max-height: 760px; }
+@media (min-width: 40rem) {
+  .hero-frame { height: calc(100svh - 150px); max-height: none; }
+}
+/* leave room for the floating WhatsApp button */
+.hero-frame > div:last-child { padding-right: 3.5rem; }
