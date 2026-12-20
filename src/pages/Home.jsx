@@ -16,7 +16,7 @@ const label =
   "font-display text-xs font-extrabold uppercase tracking-tight sm:text-sm";
 
 const perks = [
-  ["Free shipping", `Above ${formatPrice(FREE_SHIPPING_FROM)}`],
+  ["Free shipping", `Above ${formatPrice(FREE_SHIPPING_FROM)} — combine pieces to unlock it`],
   ["Cash on delivery", "Pay when it arrives"],
   ["Easy exchange", `${RETURN_DAYS} days, no stress`],
   ["Small runs", "Checked by hand"],
@@ -199,8 +199,14 @@ export default function Home() {
           >
             {brand.name}
           </h1>
+          <p className="mx-auto max-w-xl text-center text-sm leading-relaxed text-pure-white/85 sm:text-base">
+            Streetwear accessories — caps, beanies, backpacks, jewelry and eyewear.
+            Made in Alexandria, delivered across Egypt.
+          </p>
           <div className="grid grid-cols-3 items-end gap-3">
-            <span />
+            <p className="font-display text-[10px] font-extrabold uppercase text-pure-white sm:text-sm">
+              Alexandria, Egypt
+            </p>
             <Link
               to="/shop"
               className="justify-self-center whitespace-nowrap rounded-lg border border-pure-white/50 px-4 py-3 text-[11px] uppercase tracking-[0.1em] text-pure-white/90 backdrop-blur-sm transition hover:bg-pure-white hover:text-pure-black sm:px-12 sm:py-4 sm:text-xs"
@@ -237,7 +243,7 @@ export default function Home() {
       {/* Manifesto */}
       <section className="page py-16 sm:py-24">
         <h2 className="mx-auto max-w-[550px] text-center font-sans text-lg sm:text-[22px] font-medium leading-relaxed tracking-normal text-neutral-400">
-          <span className="font-semibold text-pure-white">{brand.name}</span> finishes the fit because the small details are made to last
+          <span className="font-semibold text-pure-white">{brand.name}</span> is a streetwear accessories brand from Alexandria — the small details that finish the fit, made to last
         </h2>
         <div className="manifesto-img relative mt-8 sm:mt-12 aspect-[16/9] overflow-hidden bg-neutral-100">
           <Photo

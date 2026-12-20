@@ -751,7 +751,7 @@ export default function Checkout() {
         <p className="text-xs text-neutral-500">
           {isBackendConnected
             ? `Questions about your order? WhatsApp us on +${brand.whatsapp}.`
-            : "Backend is not connected. Orders cannot be submitted right now."}
+            : `Online ordering is temporarily unavailable — please send your order on WhatsApp: +${brand.whatsapp}.`}
         </p>
       </form>
 

@@ -1,24 +1,13 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://www.d4rk.eu.org/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://www.d4rk.eu.org/shop</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.d4rk.eu.org/lookbook</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
+  <url><loc>https://www.d4rk.eu.org/</loc></url>
+  <url><loc>https://www.d4rk.eu.org/shop</loc></url>
+  <url><loc>https://www.d4rk.eu.org/collections</loc></url>
+  <url><loc>https://www.d4rk.eu.org/collections/new-drops</loc></url>
+  <url><loc>https://www.d4rk.eu.org/collections/essentials</loc></url>
+  <url><loc>https://www.d4rk.eu.org/collections/sale</loc></url>
+  <url><loc>https://www.d4rk.eu.org/about</loc></url>
+  <url><loc>https://www.d4rk.eu.org/contact</loc></url>
   <url><loc>https://www.d4rk.eu.org/product/flame-cap</loc></url>
   <url><loc>https://www.d4rk.eu.org/product/patch-trucker</loc></url>
   <url><loc>https://www.d4rk.eu.org/product/star-trucker</loc></url>
@@ -36,5 +25,4 @@
   <url><loc>https://www.d4rk.eu.org/product/plate-tag</loc></url>
   <url><loc>https://www.d4rk.eu.org/product/double-tag</loc></url>
   <url><loc>https://www.d4rk.eu.org/product/opener-tag</loc></url>
-
 </urlset>

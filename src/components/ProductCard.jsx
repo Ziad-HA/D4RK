@@ -30,9 +30,9 @@ export default function ProductCard({ product, bare = false }) {
             className="absolute inset-0 aspect-square w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100"
           />
         )}
-        {product.sale && (
+        {product.sale && product.originalPrice && (
           <span className="absolute left-2 top-2 bg-pure-black px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-pure-white">
-            Sale
+            Sale −{Math.round((1 - product.price / product.originalPrice) * 100)}%
           </span>
         )}
       </Link>
@@ -49,7 +49,7 @@ export default function ProductCard({ product, bare = false }) {
         <button
           type="button"
           onClick={() => addItem(product)}
-          className="mt-3 w-full rounded-md border border-pure-white/25 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition hover:bg-pure-white hover:text-pure-black focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="mt-3 min-h-11 w-full rounded-md border border-pure-white/25 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition hover:bg-pure-white hover:text-pure-black focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Add to cart
         </button>

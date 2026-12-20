@@ -72,32 +72,36 @@ export default function Footer() {
             </span>
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600">
-            Streetwear accessories, designed and made in ALEX. Caps, backpacks,
-            jewelry and eyewear to finish the fit.
+            Streetwear accessories, designed and made in Alexandria, Egypt. Caps,
+            beanies, backpacks, jewelry and eyewear to finish the fit.
           </p>
           <div className="mt-4 flex gap-3">
             <a
-              href="https://tiktok.com"
-              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
-              aria-label="TikTok"
-            >
-              <TikTokIcon />
-            </a>
-            <a
               href={`https://instagram.com/${brand.instagram}`}
-              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
+              className="flex h-11 w-11 items-center justify-center border border-neutral-300"
               aria-label="Instagram"
             >
               <InstagramIcon />
             </a>
             <a
               href={`https://wa.me/${brand.whatsapp}`}
-              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
+              className="flex h-11 w-11 items-center justify-center border border-neutral-300"
               aria-label="WhatsApp"
             >
               <WhatsAppIcon />
             </a>
           </div>
+          <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+            WhatsApp:{" "}
+            <a href={`https://wa.me/${brand.whatsapp}`} className="font-medium text-black underline">
+              +{brand.whatsapp}
+            </a>
+            <br />
+            Email:{" "}
+            <a href={`mailto:${brand.email}`} className="font-medium text-black underline">
+              {brand.email}
+            </a>
+          </p>
         </div>
 
         <div>
@@ -209,7 +213,7 @@ export default function Footer() {
             Newsletter
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-neutral-600">
-            Get exclusive updates on new drops and special offers.
+            Get new-drop updates — plus 10% off your first order with code D4RK10.
           </p>
           {done ? (
             <p className="mt-3 text-xs sm:text-sm text-emerald-600 font-medium">
@@ -254,12 +258,12 @@ export default function Footer() {
                   disabled={submitting}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="h-10 min-w-0 flex-1 px-3 text-xs outline-none bg-transparent"
+                  className="h-11 min-w-0 flex-1 px-3 text-sm outline-none bg-transparent"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex h-10 w-10 items-center justify-center bg-black text-white hover:opacity-90 disabled:opacity-50"
+                  className="flex h-11 w-11 items-center justify-center bg-black text-white hover:opacity-90 disabled:opacity-50"
                   aria-label="Subscribe"
                 >
                   <ArrowRight size={14} />
