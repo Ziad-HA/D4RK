@@ -103,7 +103,7 @@ export default function Footer() {
           <p className="flex items-baseline gap-2">
             <span className="font-display text-2xl font-extrabold uppercase tracking-tight">
               {brand.name}
-              <span className="text-violet-soft">.</span>
+              <span className="text-black">.</span>
             </span>
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600">
@@ -113,14 +113,14 @@ export default function Footer() {
           <div className="mt-4 flex gap-3">
             <a
               href={`https://instagram.com/${brand.instagram}`}
-              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-violet hover:bg-violet hover:text-pure-white"
+              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-black hover:bg-black hover:text-white"
               aria-label="Instagram"
             >
               <InstagramIcon />
             </a>
             <a
               href={`https://wa.me/${brand.whatsapp}`}
-              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-violet hover:bg-violet hover:text-pure-white"
+              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-black hover:bg-black hover:text-white"
               aria-label="WhatsApp"
             >
               <WhatsAppIcon />
@@ -128,12 +128,12 @@ export default function Footer() {
           </div>
           <p className="mt-4 text-sm leading-relaxed text-neutral-600">
             WhatsApp:{" "}
-            <a href={`https://wa.me/${brand.whatsapp}`} className="inline-block py-1 font-medium text-black underline decoration-violet-soft underline-offset-4 transition hover:text-violet-soft">
+            <a href={`https://wa.me/${brand.whatsapp}`} className="inline-block py-1 font-medium text-black underline decoration-neutral-500 underline-offset-4 transition hover:text-black">
               +{brand.whatsapp}
             </a>
             <br />
             Email:{" "}
-            <a href={`mailto:${brand.email}`} className="inline-block py-1 font-medium text-black underline decoration-violet-soft underline-offset-4 transition hover:text-violet-soft">
+            <a href={`mailto:${brand.email}`} className="inline-block py-1 font-medium text-black underline decoration-neutral-500 underline-offset-4 transition hover:text-black">
               {brand.email}
             </a>
           </p>
@@ -142,7 +142,7 @@ export default function Footer() {
         {columns.map((col, ci) => (
           <div key={col.title}>
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              <span className="mr-2 text-violet-soft">
+              <span className="mr-2 text-black">
                 {String(ci + 1).padStart(2, "0")}
               </span>
               {col.title}
@@ -152,7 +152,7 @@ export default function Footer() {
                 <li key={text}>
                   <Link
                     to={to}
-                    className="flex min-h-11 items-center transition hover:pl-1.5 hover:text-violet-soft"
+                    className="flex min-h-11 items-center transition hover:pl-1.5 hover:text-black"
                   >
                     {text}
                   </Link>
@@ -164,7 +164,7 @@ export default function Footer() {
 
         <div className="col-span-2 sm:col-span-1 md:col-span-3 lg:col-span-1">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-            <span className="mr-2 text-violet-soft">04</span>Newsletter
+            <span className="mr-2 text-black">04</span>Newsletter
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-neutral-600">
             Get new-drop updates — plus 10% off your first order with code D4RK10.
@@ -200,7 +200,7 @@ export default function Footer() {
                 }
               }}
             >
-              <div className="flex border border-neutral-300 transition focus-within:border-violet-soft">
+              <div className="flex border border-neutral-300 transition focus-within:border-black">
                 <label htmlFor="nl-email" className="sr-only">
                   Email
                 </label>
@@ -217,7 +217,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center bg-violet text-pure-white transition hover:opacity-90 disabled:opacity-50"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center bg-black text-white transition hover:opacity-90 disabled:opacity-50"
                   aria-label="Subscribe"
                 >
                   <ArrowRight size={14} />
@@ -235,7 +235,7 @@ export default function Footer() {
         className="select-none overflow-hidden text-center font-display text-[19vw] font-black uppercase leading-[0.82] tracking-tight text-neutral-100 lg:text-[15rem]"
       >
         {brand.name}
-        <span className="text-violet">.</span>
+        <span className="text-black">.</span>
       </p>
       <div className="border-t border-neutral-200 px-4 py-5 text-center text-xs leading-relaxed text-neutral-500">
         <p>

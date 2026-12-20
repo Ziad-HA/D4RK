@@ -53,11 +53,11 @@ export default function Shop() {
     <div ref={rootRef} className="wrap py-10 sm:py-14">
       <div className="shop-head">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
-          <span className="text-violet-soft">01</span> — Shop
+          <span className="text-black">01</span> — Shop
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.1rem,8vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
           {title}
-          <span className="text-violet-soft">.</span>
+          <span className="text-black">.</span>
         </h1>
         <p className="mt-3 text-sm text-neutral-500">
           {list.length} {list.length === 1 ? 'product' : 'products'} — cash on delivery across Egypt
@@ -71,7 +71,7 @@ export default function Shop() {
             setParams({})
           }}
           aria-pressed={!category && !collection}
-          className={`min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition active:scale-[0.97] ${!category && !collection ? 'border-violet bg-violet text-pure-white' : 'border-neutral-300 hover:border-violet-soft hover:text-violet-soft'}`}
+          className={`min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition active:scale-[0.97] ${!category && !collection ? 'border-black bg-black text-white' : 'border-neutral-300 hover:border-black-soft hover:text-black'}`}
         >
           All
         </button>
@@ -81,7 +81,7 @@ export default function Shop() {
             type="button"
             onClick={() => setFilter('category', category === c.slug ? '' : c.slug)}
             aria-pressed={category === c.slug}
-            className={`min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition active:scale-[0.97] ${category === c.slug ? 'border-violet bg-violet text-pure-white' : 'border-neutral-300 hover:border-violet-soft hover:text-violet-soft'}`}
+            className={`min-h-11 border px-4 py-2 text-xs font-semibold uppercase tracking-wide transition active:scale-[0.97] ${category === c.slug ? 'border-black bg-black text-white' : 'border-neutral-300 hover:border-black-soft hover:text-black'}`}
           >
             {c.name}
           </button>
@@ -91,13 +91,13 @@ export default function Shop() {
       {list.length === 0 ? (
         <div className="py-16 text-center">
           <p className="font-display text-lg font-extrabold uppercase tracking-tight">
-            Nothing here<span className="text-violet-soft">.</span>
+            Nothing here<span className="text-black">.</span>
           </p>
           <p className="mt-2 text-sm text-neutral-500">No products match that filter.</p>
           <button
             type="button"
             onClick={() => setParams({})}
-            className="mt-6 min-h-11 border border-violet px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-soft transition hover:bg-violet hover:text-pure-white"
+            className="mt-6 min-h-11 border border-black px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-black transition hover:bg-black hover:text-white"
           >
             Show all products
           </button>

@@ -15,7 +15,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const label =
   "font-display text-base font-extrabold uppercase tracking-tight sm:text-2xl";
 const viewAll =
-  "-mr-2 inline-flex min-h-11 shrink-0 items-center px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 underline decoration-violet underline-offset-4 transition hover:text-violet-soft";
+  "-mr-2 inline-flex min-h-11 shrink-0 items-center px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 underline decoration-neutral-500 underline-offset-4 transition hover:text-black";
 
 const perks = [
   ["Free shipping", `Above ${formatPrice(FREE_SHIPPING_FROM)} — combine pieces to unlock it`],
@@ -210,10 +210,6 @@ export default function Home() {
           >
             {brand.name}
           </h1>
-          <p className="mx-auto max-w-xl text-center text-sm leading-relaxed text-pure-white/85 sm:text-base">
-            Streetwear accessories — caps, beanies, backpacks, jewelry and eyewear.
-            Made in Alexandria, delivered across Egypt.
-          </p>
           <div className="grid grid-cols-3 items-end gap-3">
             <p className="font-display text-[10px] font-extrabold uppercase text-pure-white sm:text-sm">
               Alexandria, Egypt
@@ -235,7 +231,7 @@ export default function Home() {
       <section className="page pt-10 sm:pt-16">
         <div className="reveal-up mb-5 flex items-end justify-between gap-4">
           <h2 className={label}>
-            <span className="mr-3 text-violet-soft">01</span>New collection
+            <span className="mr-3 text-black">01</span>New collection
           </h2>
           <Link to="/collections/new-drops" className={viewAll}>
             View all
@@ -253,10 +249,10 @@ export default function Home() {
       {/* Manifesto */}
       <section className="page py-14 sm:py-20">
         <p className="reveal-up text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
-          <span className="text-violet-soft">02</span> — Manifesto
+          <span className="text-black">02</span> — Manifesto
         </p>
         <h2 className="reveal-up mx-auto mt-4 max-w-3xl text-center font-display text-xl font-bold uppercase leading-snug tracking-tight text-neutral-400 sm:text-3xl">
-          <span className="text-pure-white">{brand.name}</span> is a streetwear accessories brand from Alexandria — the small details that finish the fit, made to last<span className="text-violet-soft">.</span>
+          <span className="text-pure-white">{brand.name}</span> is a streetwear accessories brand from Alexandria — the small details that finish the fit, made to last<span className="text-black">.</span>
         </h2>
         <div className="manifesto-img relative mt-8 aspect-[4/3] overflow-hidden bg-neutral-100 ring-1 ring-neutral-200 sm:mt-12 sm:aspect-[16/9]">
           <Photo
@@ -267,7 +263,7 @@ export default function Home() {
         </div>
         <p className="mt-3 flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
           <span>Silver Grillz</span>
-          <span className="text-violet-soft">{brand.name} — Alexandria</span>
+          <span className="text-black">{brand.name} — Alexandria</span>
         </p>
       </section>
 
@@ -276,7 +272,7 @@ export default function Home() {
         <div className="mx-auto max-w-5xl">
           <div className="reveal-up mb-5 flex items-end justify-between gap-4">
             <h2 className={label}>
-              <span className="mr-3 text-violet-soft">03</span>Lookbook
+              <span className="mr-3 text-black">03</span>Lookbook
             </h2>
             <Link to="/collections" className={viewAll}>
               All collections
@@ -287,7 +283,7 @@ export default function Home() {
               <Link
                 key={src}
                 to="/collections"
-                className={`lb-tile group relative block aspect-[3/4] overflow-hidden bg-neutral-100 ring-1 ring-neutral-200 transition hover:ring-violet-soft/60 ${
+                className={`lb-tile group relative block aspect-[3/4] overflow-hidden bg-neutral-100 ring-1 ring-neutral-200 transition hover:ring-neutral-400 ${
                   i % 2 ? "mt-8 sm:mt-16" : ""
                 }`}
                 aria-label={`D4RK lookbook look ${i + 1} — view collections`}
@@ -297,7 +293,7 @@ export default function Home() {
                   alt=""
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute bottom-2 left-2 bg-violet px-2 py-1 font-display text-[10px] font-extrabold text-pure-white">
+                <span className="absolute bottom-2 left-2 bg-black px-2 py-1 font-display text-[10px] font-extrabold text-white">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </Link>
@@ -309,7 +305,7 @@ export default function Home() {
       {/* Catalog */}
       <section className="page pt-16 sm:pt-24">
         <h2 className={`${label} reveal-up mb-5`}>
-          <span className="mr-3 text-violet-soft">04</span>Catalog
+          <span className="mr-3 text-black">04</span>Catalog
         </h2>
         <ul className="border-t border-neutral-200">
           {categories.map((c, i) => (
@@ -318,10 +314,10 @@ export default function Home() {
                 to={`/shop?category=${c.slug}`}
                 className="group flex min-h-[72px] items-center gap-4 border-b border-neutral-200 py-4 font-display font-extrabold uppercase tracking-tight transition-all hover:pl-3 sm:min-h-[96px] sm:hover:pl-5"
               >
-                <span className="text-xs text-violet-soft sm:text-sm">
+                <span className="text-xs text-black sm:text-sm">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[clamp(1.6rem,7vw,3.5rem)] leading-none transition group-hover:text-violet-soft">
+                <span className="text-[clamp(1.6rem,7vw,3.5rem)] leading-none transition group-hover:text-black">
                   {c.name}
                 </span>
                 <span className="font-ar hidden text-sm font-medium normal-case tracking-normal text-neutral-500 min-[420px]:inline">
@@ -329,7 +325,7 @@ export default function Home() {
                 </span>
                 <ArrowUpRight
                   size={30}
-                  className="ml-auto shrink-0 text-neutral-500 transition group-hover:text-violet-soft"
+                  className="ml-auto shrink-0 text-neutral-500 transition group-hover:text-black"
                   aria-hidden="true"
                 />
               </Link>
@@ -344,7 +340,7 @@ export default function Home() {
           {perks.map(([title, text], i) => (
             <div key={title} className="reveal-up">
               <dt className="font-display text-xs font-extrabold uppercase tracking-tight sm:text-sm">
-                <span className="mr-2 text-violet-soft">
+                <span className="mr-2 text-black">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {title}
