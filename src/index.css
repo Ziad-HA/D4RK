@@ -27,6 +27,11 @@
   --color-sand: #dcdcdc;
   --color-slate: #000000;
   --color-ink: #f4f4f4;
+  /* D4RK violet: signals only (badges, prices, numbers, active states).
+     #8900ff on black is 3.5:1, so small text uses violet-soft (5.1:1);
+     white text on violet is 6.0:1. */
+  --color-violet: #8900ff;
+  --color-violet-soft: #a64dff;
 }
 
 html {

@@ -13,7 +13,9 @@ import Photo from "../components/Photo";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const label =
-  "font-display text-xs font-extrabold uppercase tracking-tight sm:text-sm";
+  "font-display text-base font-extrabold uppercase tracking-tight sm:text-2xl";
+const viewAll =
+  "-mr-2 inline-flex min-h-11 shrink-0 items-center px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 underline decoration-violet underline-offset-4 transition hover:text-violet-soft";
 
 const perks = [
   ["Free shipping", `Above ${formatPrice(FREE_SHIPPING_FROM)} — combine pieces to unlock it`],
@@ -128,6 +130,15 @@ export default function Home() {
             gsap.to(els, { opacity: 1, rotationX: 0, duration: 0.8, ease: "back.out(1.4)", stagger: 0.09 }),
         });
 
+        // Section heads, manifesto copy and perks rise in as one quiet reveal.
+        gsap.set(".reveal-up", { opacity: 0, y: small ? 24 : 40 });
+        ScrollTrigger.batch(".reveal-up", {
+          start: "top 92%",
+          once: true,
+          onEnter: (els) =>
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }),
+        });
+
         // Cursor depth on devices with a mouse; a slow idle sway on touch screens.
         if (mouse) {
           gsap.set(video, { scale: 1.1 });
@@ -221,17 +232,16 @@ export default function Home() {
       </section>
 
       {/* New collection */}
-      <section className="page pt-8 sm:pt-14">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className={label}>New collection</h2>
-          <Link
-            to="/collections/new-drops"
-            className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 transition hover:text-black"
-          >
+      <section className="page pt-10 sm:pt-16">
+        <div className="reveal-up mb-5 flex items-end justify-between gap-4">
+          <h2 className={label}>
+            <span className="mr-3 text-violet-soft">01</span>New collection
+          </h2>
+          <Link to="/collections/new-drops" className={viewAll}>
             View all
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {newDrops.map((p) => (
             <div key={p.id} className="drop-card">
               <ProductCard product={p} bare />
@@ -241,28 +251,34 @@ export default function Home() {
       </section>
 
       {/* Manifesto */}
-      <section className="page py-16 sm:py-24">
-        <h2 className="mx-auto max-w-[550px] text-center font-sans text-lg sm:text-[22px] font-medium leading-relaxed tracking-normal text-neutral-400">
-          <span className="font-semibold text-pure-white">{brand.name}</span> is a streetwear accessories brand from Alexandria — the small details that finish the fit, made to last
+      <section className="page py-14 sm:py-20">
+        <p className="reveal-up text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
+          <span className="text-violet-soft">02</span> — Manifesto
+        </p>
+        <h2 className="reveal-up mx-auto mt-4 max-w-3xl text-center font-display text-xl font-bold uppercase leading-snug tracking-tight text-neutral-400 sm:text-3xl">
+          <span className="text-pure-white">{brand.name}</span> is a streetwear accessories brand from Alexandria — the small details that finish the fit, made to last<span className="text-violet-soft">.</span>
         </h2>
-        <div className="manifesto-img relative mt-8 sm:mt-12 aspect-[16/9] overflow-hidden bg-neutral-100">
+        <div className="manifesto-img relative mt-8 aspect-[4/3] overflow-hidden bg-neutral-100 ring-1 ring-neutral-200 sm:mt-12 sm:aspect-[16/9]">
           <Photo
             src="/images/grillz.jpg"
             alt="Silver Grillz"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
+        <p className="mt-3 flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
+          <span>Silver Grillz</span>
+          <span className="text-violet-soft">{brand.name} — Alexandria</span>
+        </p>
       </section>
 
       {/* Lookbook */}
-      <section className="page pt-14 sm:pt-36">
+      <section className="page pt-8 sm:pt-16">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 className={label}>Lookbook</h2>
-            <Link
-              to="/collections"
-              className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 transition hover:text-black"
-            >
+          <div className="reveal-up mb-5 flex items-end justify-between gap-4">
+            <h2 className={label}>
+              <span className="mr-3 text-violet-soft">03</span>Lookbook
+            </h2>
+            <Link to="/collections" className={viewAll}>
               All collections
             </Link>
           </div>
@@ -271,15 +287,19 @@ export default function Home() {
               <Link
                 key={src}
                 to="/collections"
-                className={`lb-tile group block aspect-[3/4] overflow-hidden bg-neutral-100 transition-opacity hover:opacity-90 ${
+                className={`lb-tile group relative block aspect-[3/4] overflow-hidden bg-neutral-100 ring-1 ring-neutral-200 transition hover:ring-violet-soft/60 ${
                   i % 2 ? "mt-8 sm:mt-16" : ""
                 }`}
+                aria-label={`D4RK lookbook look ${i + 1} — view collections`}
               >
                 <Photo
                   src={src}
-                  alt="D4RK Lookbook Collection"
+                  alt=""
                   className="h-full w-full object-cover"
                 />
+                <span className="absolute bottom-2 left-2 bg-violet px-2 py-1 font-display text-[10px] font-extrabold text-pure-white">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </Link>
             ))}
           </div>
@@ -287,18 +307,29 @@ export default function Home() {
       </section>
 
       {/* Catalog */}
-      <section className="page pt-14 sm:pt-36">
-        <h2 className={`${label} mb-4`}>Catalog</h2>
+      <section className="page pt-16 sm:pt-24">
+        <h2 className={`${label} reveal-up mb-5`}>
+          <span className="mr-3 text-violet-soft">04</span>Catalog
+        </h2>
         <ul className="border-t border-neutral-200">
-          {categories.map((c) => (
+          {categories.map((c, i) => (
             <li key={c.slug} className="cat-row">
               <Link
                 to={`/shop?category=${c.slug}`}
-                className="group flex items-center justify-between border-b border-neutral-200 py-5 font-display text-2xl font-extrabold uppercase tracking-tight transition-all hover:pl-4 sm:text-5xl"
+                className="group flex min-h-[72px] items-center gap-4 border-b border-neutral-200 py-4 font-display font-extrabold uppercase tracking-tight transition-all hover:pl-3 sm:min-h-[96px] sm:hover:pl-5"
               >
-                <span>{c.name}</span>
+                <span className="text-xs text-violet-soft sm:text-sm">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-[clamp(1.6rem,7vw,3.5rem)] leading-none transition group-hover:text-violet-soft">
+                  {c.name}
+                </span>
+                <span className="font-ar hidden text-sm font-medium normal-case tracking-normal text-neutral-500 min-[420px]:inline">
+                  {c.nameAr}
+                </span>
                 <ArrowUpRight
-                  className="text-neutral-500 transition group-hover:text-black"
+                  size={30}
+                  className="ml-auto shrink-0 text-neutral-500 transition group-hover:text-violet-soft"
                   aria-hidden="true"
                 />
               </Link>
@@ -308,14 +339,17 @@ export default function Home() {
       </section>
 
       {/* Perks */}
-      <section className="page py-16 sm:py-24">
-        <dl className="grid grid-cols-2 gap-6 border-t border-neutral-200 pt-8 lg:grid-cols-4">
-          {perks.map(([title, text]) => (
-            <div key={title}>
-              <dt className="font-display text-[10px] font-extrabold uppercase tracking-tight sm:text-xs">
+      <section className="page py-14 sm:py-20">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-neutral-200 pt-8 lg:grid-cols-4">
+          {perks.map(([title, text], i) => (
+            <div key={title} className="reveal-up">
+              <dt className="font-display text-xs font-extrabold uppercase tracking-tight sm:text-sm">
+                <span className="mr-2 text-violet-soft">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {title}
               </dt>
-              <dd className="mt-1 text-sm text-neutral-500">{text}</dd>
+              <dd className="mt-2 text-sm leading-relaxed text-neutral-500">{text}</dd>
             </div>
           ))}
         </dl>
