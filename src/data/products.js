@@ -44,8 +44,8 @@ export const collections = [
   },
   {
     slug: "sale",
-    name: "Sale — Up to 29% Off",
-    tagline: "Reduced prices on selected pieces",
+    name: "Up to 30% Off",
+    tagline: "Limited time only",
     cta: "Shop sale",
     image: img("col-sale"),
   },

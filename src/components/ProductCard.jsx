@@ -11,7 +11,7 @@ export default function ProductCard({ product, bare = false }) {
   return (
     <Tilt className="h-full">
     <article className="group flex h-full flex-col">
-      <Link to={`/product/${product.id}`} className="relative block overflow-hidden bg-slate ring-1 ring-neutral-200 transition group-hover:ring-neutral-400">
+      <Link to={`/product/${product.id}`} className="relative block overflow-hidden bg-slate">
         <Photo
           src={product.image}
           alt={product.name}
@@ -30,15 +30,15 @@ export default function ProductCard({ product, bare = false }) {
             className="absolute inset-0 aspect-square w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100"
           />
         )}
-        {product.sale && product.originalPrice && (
-          <span className="absolute left-2 top-2 bg-black px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">
-            Sale −{Math.round((1 - product.price / product.originalPrice) * 100)}%
+        {product.sale && (
+          <span className="absolute left-2 top-2 bg-pure-black px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-pure-white">
+            Sale
           </span>
         )}
       </Link>
-      <div className="mt-3 flex items-start justify-between gap-3 font-display text-[11px] font-bold uppercase leading-snug sm:text-xs">
-        <Link to={`/product/${product.id}`} className="inline-block py-1 transition hover:text-black">{product.name}</Link>
-        <p className="shrink-0 py-1 tabular-nums text-black">
+      <div className="mt-2 flex items-start justify-between gap-3 font-display text-[9px] font-bold uppercase leading-tight sm:text-[10px]">
+        <Link to={`/product/${product.id}`}>{product.name}</Link>
+        <p className="shrink-0 tabular-nums">
           {product.originalPrice && (
             <span className="mr-2 text-neutral-400 line-through">{formatPrice(product.originalPrice)}</span>
           )}
@@ -49,7 +49,7 @@ export default function ProductCard({ product, bare = false }) {
         <button
           type="button"
           onClick={() => addItem(product)}
-          className="mt-3 min-h-11 w-full rounded-md border border-pure-white/25 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition hover:border-black hover:bg-black hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-2"
+          className="mt-3 w-full rounded-md border border-pure-white/25 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition hover:bg-pure-white hover:text-pure-black focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Add to cart
         </button>

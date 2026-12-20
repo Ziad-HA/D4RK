@@ -36,11 +36,11 @@ export default function Cart() {
                 </div>
                 <div className="mt-auto flex items-center justify-between pt-3">
                   <div className="flex items-center border border-neutral-300">
-                    <button type="button" className="flex h-11 w-11 items-center justify-center" aria-label="Decrease quantity" onClick={() => updateQty(item.id, item.size, item.qty - 1)}>
+                    <button type="button" className="flex h-9 w-9 items-center justify-center" aria-label="Decrease quantity" onClick={() => updateQty(item.id, item.size, item.qty - 1)}>
                       <Minus size={14} />
                     </button>
                     <span className="w-6 text-center text-sm tabular-nums">{item.qty}</span>
-                    <button type="button" className="flex h-11 w-11 items-center justify-center" aria-label="Increase quantity" onClick={() => updateQty(item.id, item.size, item.qty + 1)}>
+                    <button type="button" className="flex h-9 w-9 items-center justify-center" aria-label="Increase quantity" onClick={() => updateQty(item.id, item.size, item.qty + 1)}>
                       <Plus size={14} />
                     </button>
                   </div>

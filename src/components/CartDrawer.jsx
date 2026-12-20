@@ -101,7 +101,7 @@ export default function CartDrawer() {
                       <div className="flex items-center border border-neutral-300">
                         <button
                           type="button"
-                          className="flex h-11 w-11 items-center justify-center"
+                          className="flex h-9 w-9 items-center justify-center"
                           aria-label="Decrease quantity"
                           onClick={() =>
                             updateQty(item.id, item.size, item.qty - 1)
@@ -116,7 +116,7 @@ export default function CartDrawer() {
 
                         <button
                           type="button"
-                          className="flex h-11 w-11 items-center justify-center"
+                          className="flex h-9 w-9 items-center justify-center"
                           aria-label="Increase quantity"
                           onClick={() =>
                             updateQty(item.id, item.size, item.qty + 1)

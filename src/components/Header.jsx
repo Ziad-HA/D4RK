@@ -39,10 +39,6 @@ export default function Header() {
           |
         </span>
         <span className="hidden sm:inline">Cash on delivery</span>
-        <span className="mx-3 hidden text-neutral-500 md:inline" aria-hidden="true">
-          |
-        </span>
-        <span className="hidden md:inline">10% off first order: D4RK10</span>
       </p>
       <div className="flex h-16 items-stretch">
         <button

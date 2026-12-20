@@ -56,40 +56,6 @@ function InstagramIcon() {
   );
 }
 
-const columns = [
-  {
-    title: "Shop",
-    links: [
-      ["/shop", "All Products"],
-      ["/shop?category=caps", "Caps"],
-      ["/shop?category=beanies", "Beanies"],
-      ["/shop?category=bags", "Backpacks"],
-      ["/shop?category=jewelry", "Jewelry"],
-      ["/shop?category=eyewear", "Eyewear"],
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      ["/about", "About Us"],
-      ["/contact", "Contact Us"],
-      ["/about", "Shipping & Delivery"],
-      ["/about", "Returns & Refunds"],
-      ["/about", "Privacy Policy"],
-    ],
-  },
-  {
-    title: "Help",
-    links: [
-      ["/contact", "FAQs"],
-      ["/track-order", "Track Your Order"],
-      ["/about", "Payment Methods"],
-      ["/about", "Sizing"],
-      ["/about", "Terms & Conditions"],
-    ],
-  },
-];
-
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
@@ -101,76 +67,152 @@ export default function Footer() {
       <div className="wrap grid grid-cols-2 gap-8 py-10 sm:py-14 md:grid-cols-3 lg:grid-cols-5">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <p className="flex items-baseline gap-2">
-            <span className="font-display text-2xl font-extrabold uppercase tracking-tight">
+            <span className="font-display uppercase text-xl tracking-tight">
               {brand.name}
-              <span className="text-black">.</span>
             </span>
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600">
-            Streetwear accessories, designed and made in Alexandria, Egypt. Caps,
-            beanies, backpacks, jewelry and eyewear to finish the fit.
+            Streetwear accessories, designed and made in ALEX. Caps, backpacks,
+            jewelry and eyewear to finish the fit.
           </p>
           <div className="mt-4 flex gap-3">
             <a
+              href="https://tiktok.com"
+              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
+              aria-label="TikTok"
+            >
+              <TikTokIcon />
+            </a>
+            <a
               href={`https://instagram.com/${brand.instagram}`}
-              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-black hover:bg-black hover:text-white"
+              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
               aria-label="Instagram"
             >
               <InstagramIcon />
             </a>
             <a
               href={`https://wa.me/${brand.whatsapp}`}
-              className="flex h-11 w-11 items-center justify-center border border-neutral-300 transition hover:border-black hover:bg-black hover:text-white"
+              className="flex h-10 w-10 items-center justify-center border border-neutral-300"
               aria-label="WhatsApp"
             >
               <WhatsAppIcon />
             </a>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-            WhatsApp:{" "}
-            <a href={`https://wa.me/${brand.whatsapp}`} className="inline-block py-1 font-medium text-black underline decoration-neutral-500 underline-offset-4 transition hover:text-black">
-              +{brand.whatsapp}
-            </a>
-            <br />
-            Email:{" "}
-            <a href={`mailto:${brand.email}`} className="inline-block py-1 font-medium text-black underline decoration-neutral-500 underline-offset-4 transition hover:text-black">
-              {brand.email}
-            </a>
-          </p>
         </div>
 
-        {columns.map((col, ci) => (
-          <div key={col.title}>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              <span className="mr-2 text-black">
-                {String(ci + 1).padStart(2, "0")}
-              </span>
-              {col.title}
-            </h2>
-            <ul className="mt-2 text-sm text-neutral-600">
-              {col.links.map(([to, text]) => (
-                <li key={text}>
-                  <Link
-                    to={to}
-                    className="flex min-h-11 items-center transition hover:pl-1.5 hover:text-black"
-                  >
-                    {text}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">
+            Shop
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+            <li>
+              <Link to="/shop" className="hover:text-black">
+                All Products
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop?category=caps" className="hover:text-black">
+                Caps
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop?category=beanies" className="hover:text-black">
+                Beanies
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop?category=bags" className="hover:text-black">
+                Backpacks
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop?category=jewelry" className="hover:text-black">
+                Jewelry
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop?category=eyewear" className="hover:text-black">
+                Eyewear
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">
+            Company
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+            <li>
+              <Link to="/about" className="hover:text-black">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-black">
+                Contact Us
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Shipping & Delivery
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Returns & Refunds
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Privacy Policy
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">
+            Help
+          </h2>
+          <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+            <li>
+              <Link to="/contact" className="hover:text-black">
+                FAQs
+              </Link>
+            </li>
+            <li>
+              <Link to="/track-order" className="hover:text-black">
+                Track Your Order
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Payment Methods
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Sizing
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-black">
+                Terms & Conditions
+              </Link>
+            </li>
+          </ul>
+        </div>
 
         <div className="col-span-2 sm:col-span-1 md:col-span-3 lg:col-span-1">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-            <span className="mr-2 text-black">04</span>Newsletter
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">
+            Newsletter
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-neutral-600">
-            Get new-drop updates — plus 10% off your first order with code D4RK10.
+            Get exclusive updates on new drops and special offers.
           </p>
           {done ? (
-            <p className="mt-3 text-xs sm:text-sm text-emerald-400 font-medium">
+            <p className="mt-3 text-xs sm:text-sm text-emerald-600 font-medium">
               You’re on the list. Check your Gmail inbox!
             </p>
           ) : (
@@ -200,7 +242,7 @@ export default function Footer() {
                 }
               }}
             >
-              <div className="flex border border-neutral-300 transition focus-within:border-black">
+              <div className="flex border border-neutral-300">
                 <label htmlFor="nl-email" className="sr-only">
                   Email
                 </label>
@@ -212,32 +254,25 @@ export default function Footer() {
                   disabled={submitting}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="h-11 min-w-0 flex-1 px-3 text-sm outline-none bg-transparent"
+                  className="h-10 min-w-0 flex-1 px-3 text-xs outline-none bg-transparent"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center bg-black text-white transition hover:opacity-90 disabled:opacity-50"
+                  className="flex h-10 w-10 items-center justify-center bg-black text-white hover:opacity-90 disabled:opacity-50"
                   aria-label="Subscribe"
                 >
                   <ArrowRight size={14} />
                 </button>
               </div>
               {errorMsg && (
-                <p className="mt-1 text-xs text-red-400">{errorMsg}</p>
+                <p className="mt-1 text-[11px] text-red-500">{errorMsg}</p>
               )}
             </form>
           )}
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        className="select-none overflow-hidden text-center font-display text-[19vw] font-black uppercase leading-[0.82] tracking-tight text-neutral-100 lg:text-[15rem]"
-      >
-        {brand.name}
-        <span className="text-black">.</span>
-      </p>
-      <div className="border-t border-neutral-200 px-4 py-5 text-center text-xs leading-relaxed text-neutral-500">
+      <div className="border-t border-neutral-200 px-4 py-5 text-center text-xs text-neutral-500">
         <p>
           Cash on delivery · InstaPay · Vodafone Cash · Delivery across Egypt
         </p>
