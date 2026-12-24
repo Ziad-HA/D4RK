@@ -156,9 +156,10 @@ a {
 .wordmark::after { transform: translateZ(-130px) translateY(-0.4em); opacity: 0.25; }
 
 /* Hero fills the first screen; wordmark and button sit low so faces stay visible */
-.hero-frame { height: calc(100svh - 150px); min-height: 440px; max-height: 760px; }
+/* Square on phones: a taller box upscales the landscape hero video and makes it blurry */
+.hero-frame { aspect-ratio: 1; }
 @media (min-width: 40rem) {
-  .hero-frame { height: calc(100svh - 150px); max-height: none; }
+  .hero-frame { aspect-ratio: auto; height: calc(100svh - 150px); min-height: 440px; }
 }
 /* leave room for the floating WhatsApp button */
 .hero-frame > div:last-child { padding-right: 3.5rem; }
